@@ -134,3 +134,27 @@ def reject_request(db_file, number):
         ("rejected", number),
     )
     return f"Request {number} rejected."
+
+
+def status_report(db_file):
+    """Return the number of appointments by status."""
+    sql = (
+        "SELECT status, COUNT(*) AS appointments "
+        "FROM appointments GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def update_vehicle_price(db_file, vehicle_id, price):
+    """Update the price of a selected vehicle."""
+    change(
+        db_file,
+        "UPDATE vehicles SET price = ? WHERE vehicle_id = ?",
+        (price, vehicle_id),
+    )
+
+
+def vehicle_ids(db_file):
+    """Return all vehicle IDs for the staff dropdown."""
+    rows = query_all(db_file, "SELECT vehicle_id FROM vehicles ORDER BY vehicle_id")
+    return [row["vehicle_id"] for row in rows]
